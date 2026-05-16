@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SITM – Star Institute of Technology & Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #080808;
+      --dark:     #111111;
+      --charcoal: #1a1a1a;
+      --red:      #9b1a1a;
+      --crimson:  #c0392b;
+      --blood:    #6b0f0f;
+      --white:    #f5f0eb;
+      --offwhite: #e8e0d5;
+      --muted:    #a09080;
+      --dim:      #5a4f47;
+      --silver:   #c8c0b8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── CUSTOM CURSOR (desktop mouse only) ── */
+    .cursor, .cursor-ring { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      .cursor {
+        display: block; position: fixed; width: 10px; height: 10px;
+        background: var(--crimson); border-radius: 50%;
+        pointer-events: none; z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s;
+        opacity: 0;
+      }
+      .cursor-ring {
+        display: block; position: fixed; width: 36px; height: 36px;
+        border: 1px solid rgba(192,57,43,0.5); border-radius: 50%;
+        pointer-events: none; z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: all 0.15s ease;
+        opacity: 0;
+      }
+      body { cursor: none; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 60px;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(155,26,26,0.3);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 16px; text-decoration: none; }
+    .nav-emblem {
+      width: 42px; height: 42px;
+      border: 1.5px solid var(--crimson);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: var(--crimson);
+      animation: pulseStar 3s ease-in-out infinite;
+    }
+    @keyframes pulseStar { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .nav-sitm {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.5rem; font-weight: 800;
+      letter-spacing: 4px; color: var(--white);
+    }
+    .nav-full { font-size: 0.6rem; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+      position: relative; transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+      background: var(--crimson); transform: scaleX(0); transform-origin: right;
+      transition: transform 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-enroll {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--white); text-decoration: none;
+      border: 1px solid var(--crimson); padding: 10px 28px;
+      position: relative; overflow: hidden; transition: color 0.3s;
+    }
+    .nav-enroll::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--crimson); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); z-index: -1;
+    }
+    .nav-enroll:hover::before { transform: scaleX(1); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-rows: 1fr auto;
+      padding-top: 86px; position: relative; overflow: hidden;
+    }
+    .hero-slash {
+      position: absolute; top: 0; right: 0;
+      width: 45%; height: 100%;
+      background: linear-gradient(135deg, var(--blood) 0%, var(--red) 60%, var(--charcoal) 100%);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+    .hero-slash::after {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -45deg, transparent, transparent 30px,
+        rgba(0,0,0,0.15) 30px, rgba(0,0,0,0.15) 31px
+      );
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(155,26,26,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(155,26,26,0.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 60px 60px; max-width: 680px;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 36px;
+      animation: slideIn 0.9s cubic-bezier(0.4,0,0.2,1) both;
+    }
+    .eyebrow-line { width: 40px; height: 1px; background: var(--crimson); }
+    .eyebrow-text { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--crimson); font-weight: 600; }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 7vw, 6.5rem); font-weight: 700; line-height: 1.0; color: var(--white);
+      animation: slideIn 0.9s cubic-bezier(0.4,0,0.2,1) 0.1s both;
+    }
+    .hero h1 em { font-style: italic; color: var(--crimson); display: block; }
+    .hero-desc {
+      margin-top: 28px; font-size: 1rem; font-weight: 300; line-height: 1.8;
+      color: var(--silver); max-width: 500px;
+      animation: slideIn 0.9s cubic-bezier(0.4,0,0.2,1) 0.2s both;
+    }
+    .hero-actions {
+      display: flex; gap: 18px; margin-top: 48px; flex-wrap: wrap;
+      animation: slideIn 0.9s cubic-bezier(0.4,0,0.2,1) 0.3s both;
+    }
+    .btn-red {
+      background: var(--crimson); color: var(--white); padding: 16px 40px; text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 0 40px rgba(192,57,43,0.25);
+    }
+    .btn-red:hover { background: var(--blood); transform: translateY(-2px); }
+    .btn-ghost {
+      border: 1px solid var(--dim); color: var(--silver); padding: 16px 40px; text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .btn-ghost:hover { border-color: var(--white); color: var(--white); }
+
+    .hero-stats-panel {
+      position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+      z-index: 3; display: flex; flex-direction: column; gap: 2px;
+      animation: fadeIn 1.2s ease 0.5s both;
+    }
+    .stat-block {
+      background: rgba(8,8,8,0.85); border-left: 3px solid var(--crimson);
+      padding: 18px 28px 18px 22px; backdrop-filter: blur(10px);
+    }
+    .stat-block:nth-child(2) { border-left-color: var(--dim); margin-left: 20px; }
+    .stat-block:nth-child(4) { border-left-color: var(--dim); margin-left: 20px; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 700; line-height: 1; color: var(--white);
+    }
+    .stat-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+
+    .hero-bar {
+      position: relative; z-index: 2;
+      border-top: 1px solid rgba(155,26,26,0.2);
+      display: flex; align-items: center; padding: 20px 60px; gap: 40px; flex-wrap: wrap;
+    }
+    .hero-cert { display: flex; align-items: center; gap: 10px; font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); }
+    .cert-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--crimson); }
+
+    /* ── SECTIONS ── */
+    section { position: relative; }
+    .s-inner { max-width: 1100px; margin: 0 auto; padding: 110px 60px; }
+    .s-label { display: flex; align-items: center; gap: 12px; font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--crimson); margin-bottom: 16px; }
+    .s-label-line { width: 30px; height: 1px; background: var(--crimson); }
+    .s-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4.5vw, 3.8rem); font-weight: 700; line-height: 1.1; }
+    .s-title em { font-style: italic; color: var(--crimson); }
+    .s-rule { width: 60px; height: 1px; background: var(--crimson); margin: 24px 0 50px; }
+
+    /* ── ABOUT ── */
+    .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    @media(max-width:768px){ .about-wrap { grid-template-columns: 1fr; gap: 48px; } }
+    .about-body p { color: var(--silver); line-height: 1.9; margin-bottom: 18px; font-size: 0.97rem; font-weight: 300; }
+    .about-body strong { color: var(--white); font-weight: 600; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .badge { border: 1px solid rgba(155,26,26,0.5); color: var(--crimson); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; padding: 7px 16px; font-weight: 600; }
+    .info-panel { background: var(--charcoal); border: 1px solid rgba(255,255,255,0.06); overflow: hidden; }
+    .info-panel-header { background: var(--crimson); padding: 16px 28px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+    .info-row { display: flex; align-items: flex-start; gap: 18px; padding: 20px 28px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .info-row:last-child { border-bottom: none; }
+    .info-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+    .info-row h4 { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--crimson); margin-bottom: 5px; font-weight: 600; }
+    .info-row p { font-size: 0.88rem; color: var(--silver); line-height: 1.6; }
+
+    /* ── COURSES ── */
+    .courses-bg { background: var(--dark); border-top: 1px solid rgba(155,26,26,0.15); border-bottom: 1px solid rgba(155,26,26,0.15); }
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1px; background: rgba(155,26,26,0.12); }
+    .course-card { background: var(--dark); padding: 36px 30px; position: relative; overflow: hidden; transition: background 0.3s; }
+    .course-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--crimson); transition: height 0.4s cubic-bezier(0.4,0,0.2,1); }
+    .course-card:hover { background: var(--charcoal); }
+    .course-card:hover::before { height: 100%; }
+    .course-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; color: rgba(155,26,26,0.15); line-height: 1; margin-bottom: 12px; }
+    .course-icon { font-size: 1.5rem; margin-bottom: 14px; }
+    .course-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; color: var(--white); }
+    .course-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+    .course-tag { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--crimson); font-weight: 600; border-top: 1px solid rgba(155,26,26,0.2); padding-top: 14px; }
+
+    /* ── WHY US ── */
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    @media(max-width:900px){ .why-grid { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:600px){ .why-grid { grid-template-columns: 1fr; } }
+    .why-card { padding: 36px 28px; border: 1px solid rgba(255,255,255,0.05); position: relative; transition: border-color 0.3s, transform 0.3s; }
+    .why-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--crimson), var(--blood)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+    .why-card:hover { border-color: rgba(155,26,26,0.3); transform: translateY(-4px); }
+    .why-card:hover::after { transform: scaleX(1); }
+    .why-icon { width: 50px; height: 50px; border: 1px solid rgba(155,26,26,0.4); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 20px; position: relative; }
+    .why-icon::before { content: ''; position: absolute; top: -4px; left: -4px; width: 10px; height: 10px; background: var(--crimson); }
+    .why-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+    .why-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap { background: var(--crimson); padding: 14px 0; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(0,0,0,0.3); }
+    .marquee-track { display: flex; white-space: nowrap; animation: marquee 18s linear infinite; }
+    .marquee-item { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; padding: 0 30px; color: rgba(255,255,255,0.85); flex-shrink: 0; }
+    .marquee-sep { color: rgba(255,255,255,0.3); }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── CONTACT ── */
+    .contact-bg { background: var(--dark); }
+    .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; }
+    @media(max-width:768px){ .contact-grid { grid-template-columns: 1fr; gap: 48px; } }
+    .form-label { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: block; }
+    .form-field { margin-bottom: 20px; }
+    .form-input { width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(155,26,26,0.3); padding: 14px 0; color: var(--white); font-family: 'Barlow', sans-serif; font-size: 0.95rem; font-weight: 300; outline: none; transition: border-color 0.3s; }
+    .form-textarea { width: 100%; background: rgba(255,255,255,0.02); border: 1px solid rgba(155,26,26,0.2); padding: 14px 16px; color: var(--white); font-family: 'Barlow', sans-serif; font-size: 0.95rem; font-weight: 300; outline: none; resize: vertical; min-height: 110px; transition: border-color 0.3s; }
+    .form-input:focus { border-bottom-color: var(--crimson); }
+    .form-textarea:focus { border-color: var(--crimson); }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--dim); }
+    .btn-submit { background: transparent; border: 1px solid var(--crimson); color: var(--white); padding: 16px 44px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; width: 100%; margin-top: 8px; position: relative; overflow: hidden; transition: color 0.3s; }
+    .btn-submit::before { content: ''; position: absolute; inset: 0; background: var(--crimson); transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); z-index: -1; }
+    .btn-submit:hover::before { transform: scaleX(1); }
+    .contact-details { display: flex; flex-direction: column; }
+    .contact-item { padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; gap: 20px; align-items: flex-start; }
+    .contact-item:first-child { padding-top: 0; }
+    .contact-item:last-child { border-bottom: none; }
+    .c-icon { width: 36px; height: 36px; flex-shrink: 0; background: rgba(155,26,26,0.15); border: 1px solid rgba(155,26,26,0.3); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .contact-item h4 { font-size: 0.65rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--crimson); margin-bottom: 6px; font-weight: 600; }
+    .contact-item p { font-size: 0.88rem; color: var(--silver); line-height: 1.7; }
+
+
+    /* ── ENROLL SECTION ── */
+    .enroll-section { border-top: 1px solid rgba(155,26,26,0.2); }
+    .enroll-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .enroll-left { background: linear-gradient(160deg, var(--blood) 0%, var(--red) 45%, #2a0808 100%); padding: 80px 60px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+    .enroll-left::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(0,0,0,0.08) 40px, rgba(0,0,0,0.08) 41px); }
+    .enroll-left::after { content: "★"; position: absolute; bottom: -30px; right: -20px; font-size: 12rem; color: rgba(0,0,0,0.12); line-height: 1; pointer-events: none; }
+    .enroll-left-inner { position: relative; z-index: 1; }
+    .enroll-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .enroll-eyebrow-line { width: 28px; height: 1px; background: rgba(255,255,255,0.4); }
+    .enroll-eyebrow-text { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.55); font-weight: 600; }
+    .enroll-left h2 { font-family: "Cormorant Garamond", serif; font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 700; line-height: 1.08; color: var(--white); margin-bottom: 14px; }
+    .enroll-left h2 em { font-style: italic; opacity: 0.75; display: block; }
+    .enroll-left p { font-size: 0.9rem; font-weight: 300; line-height: 1.8; color: rgba(245,240,235,0.7); max-width: 340px; margin-bottom: 32px; }
+    .enroll-chips { display: flex; flex-direction: column; gap: 10px; }
+    .enroll-chip { display: flex; align-items: flex-start; gap: 12px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); padding: 11px 15px; }
+    .enroll-chip-icon { font-size: 0.9rem; flex-shrink: 0; }
+    .enroll-chip-text { font-size: 0.78rem; color: rgba(245,240,235,0.8); line-height: 1.4; }
+    .enroll-chip-text strong { display: block; font-size: 0.62rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--white); margin-bottom: 2px; font-family: "Barlow Condensed", sans-serif; font-weight: 700; }
+    .enroll-right { background: var(--dark); padding: 80px 64px; display: flex; flex-direction: column; justify-content: center; }
+    .enroll-form-eyebrow { font-size: 0.63rem; letter-spacing: 4px; text-transform: uppercase; color: var(--crimson); font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .enroll-form-eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--crimson); display: inline-block; }
+    .enroll-form-title { font-family: "Cormorant Garamond", serif; font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.1; margin-bottom: 8px; }
+    .enroll-form-title em { font-style: italic; color: var(--crimson); }
+    .enroll-form-desc { font-size: 0.83rem; color: var(--muted); font-weight: 300; line-height: 1.7; margin-bottom: 36px; }
+    .e-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    .e-field { position: relative; margin-bottom: 26px; }
+    .e-label { display: block; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--dim); font-weight: 600; margin-bottom: 8px; transition: color 0.3s; }
+    .e-field:focus-within .e-label { color: var(--crimson); }
+    .e-wrap { position: relative; display: flex; align-items: center; }
+    .e-icon { position: absolute; left: 0; font-size: 0.85rem; color: var(--dim); pointer-events: none; transition: color 0.3s; font-style: normal; }
+    .e-field:focus-within .e-icon { color: var(--crimson); }
+    .e-input, .e-select { width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(90,79,71,0.45); padding: 10px 0 10px 28px; color: var(--white); font-family: "Barlow", sans-serif; font-size: 0.93rem; font-weight: 300; outline: none; transition: border-color 0.3s; }
+    .e-input::placeholder { color: rgba(90,79,71,0.65); }
+    .e-input:focus, .e-select:focus { border-bottom-color: var(--crimson); }
+    .e-select { -webkit-appearance: none; appearance: none; cursor: pointer; }
+    .e-select option { background: var(--charcoal); color: var(--white); }
+    .e-select-arrow { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--dim); pointer-events: none; font-size: 0.7rem; }
+    .e-underline { position: absolute; bottom: 0; left: 0; right: 0; height: 1.5px; background: var(--crimson); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+    .e-field:focus-within .e-underline { transform: scaleX(1); }
+    .e-submit-row { display: flex; align-items: center; gap: 20px; margin-top: 8px; }
+    .e-btn { flex: 1; background: var(--crimson); color: var(--white); border: none; padding: 16px 32px; font-family: "Barlow Condensed", sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; position: relative; overflow: hidden; }
+    .e-btn::before { content: ""; position: absolute; inset: 0; background: var(--blood); transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); z-index: 0; }
+    .e-btn:hover::before { transform: scaleX(1); }
+    .e-btn-text { position: relative; z-index: 1; }
+    .e-note { font-size: 0.68rem; color: var(--dim); line-height: 1.6; }
+    .e-success { display: none; text-align: center; padding: 40px 20px; border: 1px solid rgba(155,26,26,0.2); background: rgba(107,15,15,0.08); }
+    .e-success.show { display: block; animation: fadeUpIn 0.6s ease; }
+    .e-success-star { font-size: 2.8rem; color: var(--crimson); margin-bottom: 14px; display: block; }
+    .e-success h3 { font-family: "Cormorant Garamond", serif; font-size: 1.9rem; font-weight: 700; margin-bottom: 10px; }
+    .e-success h3 em { font-style: italic; color: var(--crimson); }
+    .e-success p { font-size: 0.85rem; color: var(--silver); line-height: 1.8; max-width: 320px; margin: 0 auto; }
+    @keyframes fadeUpIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @media(max-width:860px){ .enroll-grid { grid-template-columns: 1fr; } .enroll-left { padding: 60px 28px; } .enroll-right { padding: 60px 28px; } }
+    @media(max-width:600px){ .e-row2 { grid-template-columns: 1fr; } .e-submit-row { flex-direction: column; align-items: stretch; } }
+
+    /* ── FOOTER ── */
+    footer { background: var(--black); border-top: 1px solid rgba(155,26,26,0.2); padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--white); }
+    .footer-brand span { color: var(--crimson); }
+    .footer-info p { font-size: 0.72rem; color: var(--dim); letter-spacing: 1px; line-height: 2; text-align: right; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes slideIn { from{opacity:0;transform:translateX(-40px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes fadeIn  { from{opacity:0;transform:translateY(20px)}  to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity 0.8s ease,transform 0.8s ease; }
+    .reveal.in { opacity:1; transform:none; }
+
+    @media(max-width:600px){
+      nav { padding: 18px 20px; }
+      .nav-links, .nav-enroll { display: none; }
+      .s-inner { padding: 70px 24px; }
+      .hero-content { padding: 60px 24px 40px; }
+      .hero-stats-panel { display: none; }
+      .hero-bar { padding: 16px 24px; gap: 20px; }
+      footer { padding: 30px 24px; flex-direction: column; text-align: center; }
+      .footer-info p { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-emblem">★</div>
+    <div>
+      <div class="nav-sitm">SITM</div>
+      <div class="nav-full">Star Institute of Technology &amp; Management</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#enroll" class="nav-enroll">Enroll Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-slash"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Est. Chandauli, Uttar Pradesh</span>
+    </div>
+    <h1>Shape Your<br/><em>Digital Future</em></h1>
+    <p class="hero-desc">Star Institute of Technology &amp; Management — ISO 9001:2015 Certified, NIELIT Accredited. Government registered. Career focused.</p>
+    <div class="hero-actions">
+      <a href="#courses" class="btn-red">Explore Courses</a>
+      <a href="#about" class="btn-ghost">Learn More</a>
+    </div>
+  </div>
+  <div class="hero-stats-panel">
+    <div class="stat-block"><div class="stat-num">500+</div><div class="stat-label">Students Trained</div></div>
+    <div class="stat-block"><div class="stat-num">15+</div><div class="stat-label">Courses Offered</div></div>
+    <div class="stat-block"><div class="stat-num">10+</div><div class="stat-label">Years of Excellence</div></div>
+    <div class="stat-block"><div class="stat-num">100%</div><div class="stat-label">Certified Faculty</div></div>
+  </div>
+  <div class="hero-bar">
+    <div class="hero-cert"><div class="cert-dot"></div>ISO 9001:2015 Certified</div>
+    <div class="hero-cert"><div class="cert-dot"></div>NIELIT / DOEACC Accredited</div>
+    <div class="hero-cert"><div class="cert-dot"></div>Govt. of India Recognised</div>
+    <div class="hero-cert"><div class="cert-dot"></div>Mob: +91 93366 74595</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">DCA</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">PGDCA</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Web Design</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Tally with GST</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">MS Office</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Graphic Design</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">CCC</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Hardware &amp; Networking</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">DCA</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">PGDCA</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Web Design</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Tally with GST</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">MS Office</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Graphic Design</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">CCC</span><span class="marquee-item marquee-sep">✦</span>
+    <span class="marquee-item">Hardware &amp; Networking</span><span class="marquee-item marquee-sep">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="s-inner">
+    <div class="about-wrap">
+      <div class="about-body">
+        <p class="s-label reveal"><span class="s-label-line"></span>About the Institute</p>
+        <h2 class="s-title reveal">Chandauli's Premier<br/><em>Computer Education</em> Hub</h2>
+        <div class="s-rule reveal"></div>
+        <p class="reveal"><strong>Star Institute of Technology &amp; Management (SITM)</strong> is a Government Registered Academy under the Star Computer Educational Society, delivering industry-relevant IT education to students across Chandauli and beyond.</p>
+        <p class="reveal">Accredited by <strong>DOEACC / NIELIT</strong>, Dept. of IT, Govt. of India — our certificates are nationally recognised and valued by employers across private and public sectors.</p>
+        <p class="reveal">Our mission: bridge the digital divide and create skilled professionals who are <strong>ready for the real world</strong> from day one.</p>
+        <div class="badges reveal">
+          <span class="badge">ISO 9001:2015</span>
+          <span class="badge">NIELIT Accredited</span>
+          <span class="badge">Govt. Registered</span>
+          <span class="badge">DOEACC Affiliated</span>
+        </div>
+      </div>
+      <div class="info-panel reveal">
+        <div class="info-panel-header">Institute Information</div>
+        <div class="info-row"><div class="info-icon">📍</div><div><h4>Address</h4><p>246, Ravi Nagar (Behind Kotwali),<br/>Mughalsarai, Chandauli – 232101, UP</p></div></div>
+        <div class="info-row"><div class="info-icon">📞</div><div><h4>Phone</h4><p>+91 93366 74595</p></div></div>
+        <div class="info-row"><div class="info-icon">🏛️</div><div><h4>Accreditation</h4><p>DOEACC / NIELIT – Dept. of IT, Govt. of India</p></div></div>
+        <div class="info-row"><div class="info-icon">✅</div><div><h4>Certification</h4><p>ISO 9001:2015 Certified Institute</p></div></div>
+        <div class="info-row"><div class="info-icon">📅</div><div><h4>Admissions</h4><p>Open year round — walk in or call us</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="courses-bg">
+  <div class="s-inner">
+    <p class="s-label reveal"><span class="s-label-line"></span>Programs Offered</p>
+    <h2 class="s-title reveal">Courses &amp; <em>Certifications</em></h2>
+    <div class="s-rule reveal"></div>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card reveal"><div class="course-num">01</div><div class="course-icon">💻</div><h3>DCA – Diploma in Computer Applications</h3><p>MS Office, internet basics, typing, and foundational computer skills for professional use.</p><div class="course-tag">⏱ 6 Months · Certificate Awarded</div></div>
+    <div class="course-card reveal"><div class="course-num">02</div><div class="course-icon">🖥️</div><h3>PGDCA – Post Graduate Diploma in CA</h3><p>Advanced applications, databases, programming and IT management for graduates.</p><div class="course-tag">⏱ 1 Year · Post Graduate</div></div>
+    <div class="course-card reveal"><div class="course-num">03</div><div class="course-icon">🌐</div><h3>Web Designing</h3><p>HTML, CSS, JavaScript and modern tools to build professional websites.</p><div class="course-tag">⏱ 3–6 Months · Portfolio Ready</div></div>
+    <div class="course-card reveal"><div class="course-num">04</div><div class="course-icon">🔢</div><h3>Tally with GST</h3><p>Complete accounting with GST filing, inventory management and payroll.</p><div class="course-tag">⏱ 3 Months · Job Ready</div></div>
+    <div class="course-card reveal"><div class="course-num">05</div><div class="course-icon">📊</div><h3>MS Office &amp; Excel</h3><p>Word, Excel, PowerPoint and data analysis — essential office tools.</p><div class="course-tag">⏱ 2–3 Months · Essential Skills</div></div>
+    <div class="course-card reveal"><div class="course-num">06</div><div class="course-icon">🎨</div><h3>Graphic Designing</h3><p>Photoshop, CorelDRAW and digital design for creative and marketing careers.</p><div class="course-tag">⏱ 3–6 Months · Creative Track</div></div>
+    <div class="course-card reveal"><div class="course-num">07</div><div class="course-icon">🛡️</div><h3>CCC – Course on Computer Concepts</h3><p>NIELIT-approved foundational course ideal for government job requirements.</p><div class="course-tag">⏱ 3 Months · NIELIT Certified</div></div>
+    <div class="course-card reveal"><div class="course-num">08</div><div class="course-icon">🔧</div><h3>Hardware &amp; Networking</h3><p>Computer assembly, troubleshooting, networking and IT infrastructure basics.</p><div class="course-tag">⏱ 6 Months · Technical Track</div></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="s-inner">
+    <p class="s-label reveal"><span class="s-label-line"></span>Why Choose SITM</p>
+    <h2 class="s-title reveal">What Sets Us <em>Apart</em></h2>
+    <div class="s-rule reveal"></div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-icon">🏅</div><h3>Govt. Accredited</h3><p>NIELIT / DOEACC recognised certificates, accepted across government and private employers nationwide.</p></div>
+      <div class="why-card reveal"><div class="why-icon">👨‍🏫</div><h3>Expert Faculty</h3><p>Qualified educators focused on practical, industry-aligned, hands-on learning outcomes.</p></div>
+      <div class="why-card reveal"><div class="why-icon">💡</div><h3>Practical Training</h3><p>Live lab sessions, real projects and assignments build job-ready skills from day one.</p></div>
+      <div class="why-card reveal"><div class="why-icon">✅</div><h3>ISO 9001:2015</h3><p>Our quality management system ensures consistent, measurable educational excellence.</p></div>
+      <div class="why-card reveal"><div class="why-icon">💰</div><h3>Affordable Fees</h3><p>Premium IT education at fee structures accessible to students from all backgrounds.</p></div>
+      <div class="why-card reveal"><div class="why-icon">🎓</div><h3>Career Support</h3><p>Resume building, interview prep and placement assistance to land your first role.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE 2 -->
+<div class="marquee-wrap" style="background:var(--charcoal);">
+  <div class="marquee-track" style="animation-direction:reverse;">
+    <span class="marquee-item" style="color:var(--crimson)">ISO Certified</span><span class="marquee-item marquee-sep">★</span>
+    <span class="marquee-item">NIELIT Accredited</span><span class="marquee-item marquee-sep">★</span>
+    <span class="marquee-item" style="color:var(--crimson)">Govt. Registered</span><span class="marquee-item marquee-sep">★</span>
+    <span class="marquee-item">Chandauli's Best</span><span class="marquee-item marquee-sep">★</span>
+    <span class="marquee-item" style="color:var(--crimson)">Career-Focused</span><span class="marquee-item marquee-sep">★</span>
+    <span class="marquee-item">500+ Graduates</span><span class="marquee-item marquee-sep">★</span>
+    <span class="marquee-item" style="color:var(--crimson)">ISO Certified</span><span class="marquee-item marquee-sep">★</span>
+    <span class="marquee-item">NIELIT Accredited</span><span class="marquee-item marquee-sep">★</span>
+    <span class="marquee-item" style="color:var(--crimson)">Govt. Registered</span><span class="marquee-item marquee-sep">★</span>
+    <span class="marquee-item">Chandauli's Best</span><span class="marquee-item marquee-sep">★</span>
+    <span class="marquee-item" style="color:var(--crimson)">Career-Focused</span><span class="marquee-item marquee-sep">★</span>
+    <span class="marquee-item">500+ Graduates</span><span class="marquee-item marquee-sep">★</span>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="s-inner">
+    <div class="contact-grid">
+      <div>
+        <p class="s-label reveal"><span class="s-label-line"></span>Get In Touch</p>
+        <h2 class="s-title reveal">Enroll or <em>Enquire</em></h2>
+        <div class="s-rule reveal"></div>
+        <div class="reveal">
+          <div class="form-field"><label class="form-label">Full Name</label><input class="form-input" type="text" placeholder="Your name"/></div>
+          <div class="form-field"><label class="form-label">Mobile Number</label><input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+          <div class="form-field"><label class="form-label">Course of Interest</label><input class="form-input" type="text" placeholder="e.g. DCA, Tally, Web Design"/></div>
+          <div class="form-field"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Your query or message..."></textarea></div>
+          <button class="btn-submit">Send Enquiry →</button>
+        </div>
+      </div>
+      <div class="contact-details reveal">
+        <div class="contact-item"><div class="c-icon">📍</div><div><h4>Visit Us</h4><p>246, Ravi Nagar (Behind Kotwali),<br/>Mughalsarai, Chandauli – 232101<br/>Uttar Pradesh, India</p></div></div>
+        <div class="contact-item"><div class="c-icon">📞</div><div><h4>Call Us</h4><p>+91 93366 74595</p></div></div>
+        <div class="contact-item"><div class="c-icon">⏰</div><div><h4>Working Hours</h4><p>Monday – Saturday<br/>9:00 AM – 7:00 PM</p></div></div>
+        <div class="contact-item"><div class="c-icon">🗺️</div><div><h4>Landmark</h4><p>Behind Kotwali Police Station,<br/>Mughalsarai, Chandauli</p></div></div>
+        <div class="contact-item"><div class="c-icon">✉️</div><div><h4>Admission Enquiry</h4><p>Walk in anytime or call for course details and fee structure.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ENROLL -->
+<section id="enroll" class="enroll-section">
+  <div class="enroll-grid">
+    <div class="enroll-left">
+      <div class="enroll-left-inner">
+        <div class="enroll-eyebrow">
+          <div class="enroll-eyebrow-line"></div>
+          <span class="enroll-eyebrow-text">Admissions Open</span>
+        </div>
+        <h2>Begin Your<br/><em>Journey With Us</em></h2>
+        <p>Fill in your details and take the first step toward a certified, career-ready future at SITM, Chandauli.</p>
+        <div class="enroll-chips">
+          <div class="enroll-chip"><div class="enroll-chip-icon">📍</div><div class="enroll-chip-text"><strong>Location</strong>246, Ravi Nagar, Mughalsarai, Chandauli – 232101</div></div>
+          <div class="enroll-chip"><div class="enroll-chip-icon">📞</div><div class="enroll-chip-text"><strong>Call Us</strong>+91 93366 74595</div></div>
+          <div class="enroll-chip"><div class="enroll-chip-icon">🏛️</div><div class="enroll-chip-text"><strong>Accreditation</strong>NIELIT / DOEACC · ISO 9001:2015</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="enroll-right">
+      <div class="enroll-form-eyebrow">Enrollment Form</div>
+      <div class="enroll-form-title">Register <em>Now</em></div>
+      <div class="enroll-form-desc">All fields are required. We'll contact you within 24 hours to confirm your admission.</div>
+      <form id="eForm" onsubmit="handleEnroll(event)">
+        <div class="e-row2">
+          <div class="e-field">
+            <label class="e-label" for="eName">Full Name</label>
+            <div class="e-wrap">
+              <i class="e-icon">✦</i>
+              <input class="e-input" id="eName" type="text" placeholder="Rahul Kumar Singh" required/>
+              <div class="e-underline"></div>
+            </div>
+          </div>
+          <div class="e-field">
+            <label class="e-label" for="eFather">Father's Name</label>
+            <div class="e-wrap">
+              <i class="e-icon">✦</i>
+              <input class="e-input" id="eFather" type="text" placeholder="Ramesh Kumar Singh" required/>
+              <div class="e-underline"></div>
+            </div>
+          </div>
+        </div>
+        <div class="e-row2">
+          <div class="e-field">
+            <label class="e-label" for="eEmail">Email Address</label>
+            <div class="e-wrap">
+              <i class="e-icon" style="font-style:normal;font-size:0.75rem;font-weight:700">@</i>
+              <input class="e-input" id="eEmail" type="email" placeholder="rahul@gmail.com" required/>
+              <div class="e-underline"></div>
+            </div>
+          </div>
+          <div class="e-field">
+            <label class="e-label" for="ePhone">Phone Number</label>
+            <div class="e-wrap">
+              <i class="e-icon" style="font-style:normal;font-size:0.65rem;font-weight:700">+91</i>
+              <input class="e-input" id="ePhone" type="tel" placeholder="9XXXXXXXXX" maxlength="10" required/>
+              <div class="e-underline"></div>
+            </div>
+          </div>
+        </div>
+        <div class="e-field">
+          <label class="e-label" for="eCourse">Select Course</label>
+          <div class="e-wrap">
+            <i class="e-icon" style="font-style:normal">▸</i>
+            <select class="e-select" id="eCourse" required>
+              <option value="" disabled selected>— Choose a course —</option>
+              <option>DCA – Diploma in Computer Applications</option>
+              <option>PGDCA – Post Graduate Diploma in CA</option>
+              <option>Web Designing</option>
+              <option>Tally with GST</option>
+              <option>MS Office &amp; Excel</option>
+              <option>Graphic Designing</option>
+              <option>CCC – Course on Computer Concepts</option>
+              <option>Hardware &amp; Networking</option>
+            </select>
+            <span class="e-select-arrow">▾</span>
+            <div class="e-underline"></div>
+          </div>
+        </div>
+        <div class="e-submit-row">
+          <button class="e-btn" type="submit"><span class="e-btn-text">Submit Enrollment →</span></button>
+          <p class="e-note">Your info is safe<br/>&amp; confidential.</p>
+        </div>
+      </form>
+      <div class="e-success" id="eSuccess">
+        <span class="e-success-star">★</span>
+        <h3>Welcome to <em>SITM!</em></h3>
+        <p>Your enrollment has been submitted. We'll call you within 24 hours to confirm your admission and share fee details.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand"><span>SITM</span> — Star Institute of Technology &amp; Management</div>
+  <div class="footer-info">
+    <p>© 2026 Star Institute of Technology &amp; Management · Chandauli, UP</p>
+    <p>ISO 9001:2015 · NIELIT Accredited · Govt. Registered Academy</p>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor — desktop/mouse only
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (!isTouch) {
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    let cursorVisible = false;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      if (!cursorVisible) {
+        cursor.style.opacity = '1';
+        ring.style.opacity = '1';
+        cursorVisible = true;
+      }
+    });
+    document.addEventListener('mouseleave', () => {
+      cursor.style.opacity = '0';
+      ring.style.opacity = '0';
+    });
+    (function animCursor() {
+      cursor.style.left = mx + 'px';
+      cursor.style.top  = my + 'px';
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animCursor);
+    })();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+        ring.style.opacity = '0.4';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+        ring.style.opacity = '1';
+      });
+    });
+  } else {
+    cursor.style.display = 'none';
+    ring.style.display = 'none';
+    document.body.style.cursor = 'auto';
+  }
+
+  // Scroll reveal with stagger
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  function handleEnroll(e) {
+    e.preventDefault();
+    document.getElementById('eForm').style.display = 'none';
+    document.getElementById('eSuccess').classList.add('show');
+  }
+
+  document.querySelectorAll('.courses-grid .course-card, .why-grid .why-card').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.07) + 's';
+  });
+</script>
+</body>
+</html>
